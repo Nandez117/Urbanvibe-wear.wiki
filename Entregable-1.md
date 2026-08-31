@@ -1,6 +1,7 @@
 ## 1. **Logo Equipo** 
 
-[Descripción del punto 1]
+<img width="750" height="790" alt="image" src="https://github.com/user-attachments/assets/a66d9393-d6de-4524-8082-f8e9c42f476f" />
+
 
 ## 2. **Modelo Verbal Definitivo** 
 

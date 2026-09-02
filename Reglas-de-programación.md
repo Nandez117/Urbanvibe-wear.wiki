@@ -24,3 +24,10 @@ El incumplimiento de estas normas conlleva penalizaciones en la evaluación. Si 
 - **Extensión:** Toda vista debe extender del layout principal (usualmente `app.blade.php`).
 - **Archivos:** Todas las vistas deben llevar la extensión `.blade.php`.
 - **PHP Puro:** Nunca abrir ni cierrar etiquetas de php puro (`<?php ?>`) dentro de las vistas. Usar las directivas de Blade (`@if`, `@foreach`, etc.).
+
+## 5. Ordenamiento de Métodos:
+ Los métodos dentro de un modelo deben agruparse visualmente y seguir estrictamente este orden:
+- **Bloque de Setters primitivos:** Todos los métodos que mutan datos y reciben parámetros (ej. `setId(int $id)` o `setName(string $name)`).
+- **Bloque de Getters primitivos:** Todos los métodos que devuelven datos y tienen los paréntesis vacíos (ej. `getId()` o `getName()`).
+- **Bloque de Métodos No Primitivos (Relaciones):** Métodos de relaciones con otros modelos, objetos complejos o colecciones (ej. `category()`, `getCategory()`, `setCategory(Category $category)`).
+

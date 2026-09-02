@@ -16,7 +16,7 @@ El incumplimiento de estas normas conlleva penalizaciones en la evaluación. Si 
 
 ## 3. Reglas para Modelos
 - **Encapsulamiento estricto:** Todos los atributos del modelo deben estar declarados en privado (`private`). 
-- **Tipado Estricto y Retornos:** Es obligatorio definir el tipo de dato de los parámetros recibidos en los setters y el tipo de retorno en los getters (ej. public function getId(): int)."
+- **Tipado Estricto y Retornos:** Es obligatorio definir el tipo de dato de los parámetros recibidos en los setters y el tipo de retorno en los getters (ej. `public function getId(): int`)."
 - **Accesores:** Obligatorio el uso de métodos `getters()` y `setters()`. Nada de acceder a `$modelo->atributo` directamente.
 - **Migraciones:** Todo cambio en la BD se hace usando archivos de *migrations*. Prohibido usar sentencias SQL crudas si existe una forma con Eloquent.
 

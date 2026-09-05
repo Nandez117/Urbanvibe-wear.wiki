@@ -1,6 +1,6 @@
 # Reglas y Estándares de Programación
 
-El incumplimiento de estas normas conlleva penalizaciones en la evaluación. Si se enviaa código que rompa estas reglas, el Pull Request será rechazado y se remitirá a la documentación.
+El incumplimiento de estas normas conlleva penalizaciones en la evaluación. Si se envia código que rompa estas reglas, el Pull Request será rechazado y se remitirá a la documentación.
 
 ## 1. Reglas para Rutas
 - **Responsabilidad Exclusiva:** Toda ruta debe estar asociada a un controlador. Queda estrictamente prohibido incluir lógica de negocio, closures o validaciones dentro del archivo de rutas.

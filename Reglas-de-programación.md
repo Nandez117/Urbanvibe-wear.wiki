@@ -10,21 +10,21 @@ Este documento define las políticas técnicas y de estilo que el equipo debe se
 ## 2. Controladores
 - **Controladores Limpios:** No poner código reutilizable en los controladores. Los controladores solo definen funciones que devuelven las vistas correspondientes (con esos nombres agregando .blade.php).
 - **Validaciones y Request:** Las validaciones de datos no deben ir en los controladores, deben delegarse a clases externas (Form Requests) o al modelo (anotar validaciones sueltas en el controlador penaliza, ya que "no es lo mejor"). 
-- **Uso de Importaciones:** Las clases deben importarse arriba usando use (-0.2 si no se importa arriba).
+- **Uso de Importaciones:** Las clases deben importarse arriba usando use (se importa arriba).
 - **Tipado Estricto:** Se deben definir siempre los tipados de los argumentos y los retornos de los métodos (por ejemplo, public function show(string $id): View).
-- **Inyección de Modelos (-0.3):** No se permite el uso de *Route Model Binding* directo en los parámetros. Se debe recibir el identificador y realizar la búsqueda manualmente mediante Eloquent.
-- **Datos y Vistas:** No se debe manejar la lista de productos u otra lógica compleja directamente en los controladores. La transferencia de información hacia las vistas debe realizarse exclusivamente mediante la variable $viewData, utilizando arreglos asociativos, NO con compact (-0.1 si el uso de viewData es parcialmente erróneo).
-- **Consistencia de Idioma (-0.2):** El código debe escribirse completamente en inglés. No mezclar español e inglés en nombres de variables o métodos.
+- **Inyección de Modelos:** No se permite el uso de *Route Model Binding* directo en los parámetros. Se debe recibir el identificador y realizar la búsqueda manualmente mediante Eloquent.
+- **Datos y Vistas:** No se debe manejar la lista de productos u otra lógica compleja directamente en los controladores. La transferencia de información hacia las vistas debe realizarse exclusivamente mediante la variable $viewData, utilizando arreglos asociativos, NO con compact .
+- **Consistencia de Idioma:** El código debe escribirse completamente en inglés. No mezclar español e inglés en nombres de variables o métodos.
 
 ## 3. Modelado y Base de Datos
 - **Nomenclatura y Convenciones:** 
   - Los modelos deben nombrarse en singular utilizando *PascalCase*.
   - En Laravel todas las tablas en la base de datos tienen que estar en plural y sus columnas en *snake_case* (-0.2 si se define camelCase en la migración).
   - Al instanciar un modelo, la variable debe tener el mismo nombre que la clase (ej. $product = new Product();).
-  - No mezclar inglés y español en el modelo (-0.2).
-  - Importaciones sin usar el use arriba en el modelo están penalizadas (-0.2).
-- **Listado de Atributos:** En el controlador se puede acceder a los atributos del modelo, pero en los modelos no se tienen que definir los atributos nativos de Laravel porque dinámicamente el controlador los trae de la DB. Sin embargo, **SIEMPRE** se debe poner el listado completo de atributos como un comentario (DocBlock) en la parte superior para "reconocerlos" (-0.2 si no hay listado).
-- **Encapsulamiento y Acceso Único:** Penalización de -0.0 o -0.4 por no hacerlo. Colocar atributos privados (si aplica, aunque Laravel usa $this->attributes) y usar obligatoriamente getters y setters para el encapsulamiento (ej. $product->getName();). Esto garantiza un único punto de acceso desde el código donde se modifica y obtiene cada atributo.
+  - No mezclar inglés y español en el modelo.
+  - Importaciones sin usar el use arriba en el modelo están penalizadas.
+- **Listado de Atributos:** En el controlador se puede acceder a los atributos del modelo, pero en los modelos no se tienen que definir los atributos nativos de Laravel porque dinámicamente el controlador los trae de la DB. Sin embargo, **SIEMPRE** se debe poner el listado completo de atributos como un comentario (DocBlock) en la parte superior para "reconocerlos".
+- **Encapsulamiento y Acceso Único:** Colocar atributos privados (si aplica, aunque Laravel usa $this->attributes) y usar obligatoriamente getters y setters para el encapsulamiento (ej. $product->getName();). Esto garantiza un único punto de acceso desde el código donde se modifica y obtiene cada atributo.
   - **Ordenamiento de Métodos:** Seguir estrictamente este orden:
     1. Getters y Setters de atributos primitivos de la base de datos (los que usan ->attributes).
     2. Getters y Setters de atributos primitivos adicionales.

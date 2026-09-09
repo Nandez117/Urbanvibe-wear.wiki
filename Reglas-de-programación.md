@@ -1,33 +1,58 @@
-# Reglas y Estándares de Programación
+# Normativas y Estándares de Desarrollo (Urbanvibe-wear)
 
-El incumplimiento de estas normas conlleva penalizaciones en la evaluación. Si se envia código que rompa estas reglas, el Pull Request será rechazado y se remitirá a la documentación.
+Este documento define las políticas técnicas y de estilo que el equipo debe seguir para garantizar la calidad, legibilidad y consistencia del código. El incumplimiento de estas normas conlleva penalizaciones en la evaluación.
 
-## 1. Reglas para Rutas
-- **Responsabilidad Exclusiva:** Toda ruta debe estar asociada a un controlador. Queda estrictamente prohibido incluir lógica de negocio, closures o validaciones dentro del archivo de rutas.
-- **Formato:** Se debe utilizar el formato *String-based reference* para definir rutas.
+## 1. Enrutamiento (Rutas)
+- **Responsabilidad Exclusiva:** Las rutas solo deben encargarse de conectar las URLs con los métodos de los controladores. Queda estrictamente prohibido incluir lógica de negocio, validaciones o consultas a la base de datos en estos archivos.
+- **Referencias de Rutas:** Se recomienda utilizar la referencia basada en importación (use ControllerClass) o clases ([Controller::class, 'method']) en lugar de cadenas de texto quemadas (string-based).
+- **Nomenclatura:** Poner siempre el alias (nombre) a la vista/ruta usando ->name('alias').
 
-## 2. Reglas para Controladores
-- **Cero Validaciones:** Nunca hacer validaciones en el controlador. Usar *Form Requests* para mantener el código DRY.
-- **Tipado y Retorno:** Obligatorio tipar parámetros. El tipo de retorno va después de la función (ej. `public function show(string $id): View`).
-- **Cero "Route Model Binding":** No inyectar el modelo completo en la función, recibe el ID como `$id` string.
-- **Paso a vistas:** Usar única y exclusivamente `$viewData` (arreglo asociativo) para enviar variables a la vista. No usar la función `compact()`.
-- **Idioma:** 100% en inglés, sin mezclar español.
-- **No hacer un "echo" o "die/dd"** en un controlador final que se vaya a subir a producción.
+## 2. Controladores
+- **Controladores Limpios:** No poner código reutilizable en los controladores. Los controladores solo definen funciones que devuelven las vistas correspondientes (con esos nombres agregando .blade.php).
+- **Validaciones y Request:** Las validaciones de datos no deben ir en los controladores, deben delegarse a clases externas (Form Requests) o al modelo (anotar validaciones sueltas en el controlador penaliza, ya que "no es lo mejor"). 
+- **Uso de Importaciones:** Las clases deben importarse arriba usando use (-0.2 si no se importa arriba).
+- **Tipado Estricto:** Se deben definir siempre los tipados de los argumentos y los retornos de los métodos (por ejemplo, public function show(string $id): View).
+- **Inyección de Modelos (-0.3):** No se permite el uso de *Route Model Binding* directo en los parámetros. Se debe recibir el identificador y realizar la búsqueda manualmente mediante Eloquent.
+- **Datos y Vistas:** No se debe manejar la lista de productos u otra lógica compleja directamente en los controladores. La transferencia de información hacia las vistas debe realizarse exclusivamente mediante la variable $viewData, utilizando arreglos asociativos, NO con compact (-0.1 si el uso de viewData es parcialmente erróneo).
+- **Consistencia de Idioma (-0.2):** El código debe escribirse completamente en inglés. No mezclar español e inglés en nombres de variables o métodos.
 
-## 3. Reglas para Modelos
-- **Encapsulamiento estricto:** Todos los atributos del modelo deben estar declarados en privado (`private`). 
-- **Tipado Estricto y Retornos:** Es obligatorio definir el tipo de dato de los parámetros recibidos en los setters y el tipo de retorno en los getters (ej. `public function getId(): int`)."
-- **Accesores:** Obligatorio el uso de métodos `getters()` y `setters()`. Nada de acceder a `$modelo->atributo` directamente.
-- **Migraciones:** Todo cambio en la BD se hace usando archivos de *migrations*. Prohibido usar sentencias SQL crudas si existe una forma con Eloquent.
+## 3. Modelado y Base de Datos
+- **Nomenclatura y Convenciones:** 
+  - Los modelos deben nombrarse en singular utilizando *PascalCase*.
+  - En Laravel todas las tablas en la base de datos tienen que estar en plural y sus columnas en *snake_case* (-0.2 si se define camelCase en la migración).
+  - Al instanciar un modelo, la variable debe tener el mismo nombre que la clase (ej. $product = new Product();).
+  - No mezclar inglés y español en el modelo (-0.2).
+  - Importaciones sin usar el use arriba en el modelo están penalizadas (-0.2).
+- **Listado de Atributos:** En el controlador se puede acceder a los atributos del modelo, pero en los modelos no se tienen que definir los atributos nativos de Laravel porque dinámicamente el controlador los trae de la DB. Sin embargo, **SIEMPRE** se debe poner el listado completo de atributos como un comentario (DocBlock) en la parte superior para "reconocerlos" (-0.2 si no hay listado).
+- **Encapsulamiento y Acceso Único:** Penalización de -0.0 o -0.4 por no hacerlo. Colocar atributos privados (si aplica, aunque Laravel usa $this->attributes) y usar obligatoriamente getters y setters para el encapsulamiento (ej. $product->getName();). Esto garantiza un único punto de acceso desde el código donde se modifica y obtiene cada atributo.
+  - **Ordenamiento de Métodos:** Seguir estrictamente este orden:
+    1. Getters y Setters de atributos primitivos de la base de datos (los que usan ->attributes).
+    2. Getters y Setters de atributos primitivos adicionales.
+    3. Getters y Setters no primitivos (relaciones).
+- **Relaciones:** Siempre poner a las relaciones getter y setter. Las relaciones se traducen en dos funciones que conectan ambos modelos.
+- **Asignación Masiva:** Utilizar $fillable para definir qué atributos del modelo se pueden asignar en masa. La propiedad $guarded debe contener un arreglo con los atributos que no deseas que se asignen masivamente.
+- **Consultas DB (N+1):** Usar Eloquent. Solucionar el problema de consultas N+1 haciendo "1 sola consulta para sacar todos los productos" mediante *Eager Loading* (with()).
 
-## 4. Reglas para Vistas (Blade)
-- **Extensión:** Toda vista debe extender del layout principal (usualmente `app.blade.php`).
-- **Archivos:** Todas las vistas deben llevar la extensión `.blade.php`.
-- **PHP Puro:** Nunca abrir ni cierrar etiquetas de php puro (`<?php ?>`) dentro de las vistas. Usar las directivas de Blade (`@if`, `@foreach`, etc.).
+## 4. Migraciones, Factories y Seeding
+- **Migraciones:** 
+  - Siempre usar migraciones, tener un archivo por cada tabla.
+  - Todo se debe poder reversar mediante los métodos up y down en cada tabla.
+  - **Timestamps:** Siempre poner los 	imestamps(). Dado que este método crea internamente created_at y updated_at, **no** se deben combinar creándolos de nuevo a mano, ya que es redundante.
+- **Factories:** Define uno o más patrones para crear modelos ficticios. Si a un modelo se le define su propio factory, hay que incluir el trait HasFactory en la clase modelo verificando que sí tenga el archivo factory correspondiente en la carpeta.
+- **Seeding:** Utilizar php artisan db:seed para llenar las tablas y probar la app usando datos ficticios obligatoriamente.
 
-## 5. Ordenamiento de Métodos:
- Los métodos dentro de un modelo deben agruparse visualmente y seguir estrictamente este orden:
-- **Bloque de Setters primitivos:** Todos los métodos que mutan datos y reciben parámetros (ej. `setId(int $id)` o `setName(string $name)`).
-- **Bloque de Getters primitivos:** Todos los métodos que devuelven datos y tienen los paréntesis vacíos (ej. `getId()` o `getName()`).
-- **Bloque de Métodos No Primitivos (Relaciones):** Métodos de relaciones con otros modelos, objetos complejos o colecciones (ej. `category()`, `getCategory()`, `setCategory(Category $category)`).
+## 5. Vistas y Código HTML
+- **Código HTML Exclusivo:** El código HTML debe ir exclusivamente en las vistas (views), manteniendo la menor cantidad de elementos posibles para que sean reutilizables.
+- **Traducciones:** Utilizar las directivas de lang para el manejo de idiomas en la interfaz.
+- **Datos en la Vista:** Enviar datos obligatoriamente con el arreglo asociativo $viewData, nunca con compact.
 
+## 6. Calidad del Código y Arquitectura
+- **Legibilidad:** Respetar espacios entre operadores matemáticos y bloques lógicos.
+- **Uso de Interfaces:** Para cumplir el principio de inversión de dependencias se deben usar interfaces, ya que facilitan la escalabilidad y el mantenimiento.
+- **Configuración del Entorno:** El archivo .env es reservado exclusivamente para credenciales.
+
+## 7. Estandarización Automática (Laravel Pint)
+- Tener un autocorrector de estilos (como Laravel Pint o Flake8).
+- **Ubicación de Ejecución:** El comando formateador **siempre se debe ejecutar desde la raíz del proyecto**.
+- **Flujo Obligatorio:** Antes de confirmar cambios (git commit), ejecutar en la terminal ./vendor/bin/pint (o php artisan pint).
+- **Revisión en Pull Requests:** Si un PR contiene problemas de formato que Pint podría haber corregido, será rechazado.

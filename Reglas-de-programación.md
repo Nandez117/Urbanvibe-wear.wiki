@@ -19,7 +19,7 @@ Este documento define las políticas técnicas y de estilo que el equipo debe se
 ## 3. Modelado y Base de Datos
 - **Nomenclatura y Convenciones:** 
   - Los modelos deben nombrarse en singular utilizando *PascalCase*.
-  - En Laravel todas las tablas en la base de datos tienen que estar en plural y sus columnas en *snake_case* (-0.2 si se define camelCase en la migración).
+  - En Laravel todas las tablas en la base de datos tienen que estar en plural y sus columnas en *snake_case* ,no se define camelCase en la migración.
   - Al instanciar un modelo, la variable debe tener el mismo nombre que la clase (ej. $product = new Product();).
   - No mezclar inglés y español en el modelo.
   - Importaciones sin usar el use arriba en el modelo están penalizadas.

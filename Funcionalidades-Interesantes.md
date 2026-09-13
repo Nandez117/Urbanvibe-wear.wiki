@@ -13,7 +13,7 @@ Los usuarios registrados pueden interactuar con los productos de manera personal
 
 
 ## 2. Ordenamiento Avanzado y Filtros
-El catalogo de productos cuenta con un sistema de busqueda y filtrado avanzado para mejorar la experiencia del usuario. Los clientes pueden filtrar los articulos por categoria especifica, seleccionar el rango de precios deseado y filtrar por caracteristicas particulares como talla y color. Ademas, el sistema permite ordenar dinamicamente los resultados encontrados segun relevancia o precio, lo que facilita encontrar la prenda perfecta rapidamente.
+El catalogo de productos cuenta con un sistema de busqueda y filtrado avanzado para mejorar la experiencia del usuario. Los clientes pueden filtrar los articulos por categoria especifica, seleccionar el rango de precios deseado y filtrar por caracteristicas particulares como talla. Ademas, el sistema permite ordenar dinamicamente los resultados encontrados segun relevancia o precio, lo que facilita encontrar la prenda perfecta rapidamente.
 
 **Implementacion:**  
 - **Archivo:** `app/Http/Controllers/ProductController.php`  
@@ -22,7 +22,7 @@ El catalogo de productos cuenta con un sistema de busqueda y filtrado avanzado p
 <img width="242" height="660" alt="image" src="https://github.com/user-attachments/assets/36e559bd-87f3-40d9-8233-660bd3581844" />
 
 ## 3. Alerta de Stock Bajo
-El sistema cuenta con un mecanismo visual preventivo para informar a los usuarios sobre la disponibilidad del inventario en tiempo real. En la vista de detalles de cada producto, se evalua la cantidad de unidades disponibles (stock); si el producto esta agotado, el boton de compra se deshabilita automaticamente y se muestra una alerta visual en color rojo, evitando compras de articulos sin inventario y mejorando la confiabilidad de la tienda.
+El sistema cuenta con un mecanismo visual preventivo para informar a los usuarios sobre la disponibilidad del inventario en tiempo real. En la vista de detalles de cada producto, se evalua la cantidad de unidades disponibles (stock); si el producto esta agotado, el boton de compra se deshabilita automaticamente y se muestra una alerta visual en color rojo, evitando compras de articulos sin inventario.
 
 **Implementacion:**  
 - **Archivo:** `resources/views/product/show.blade.php`  
@@ -32,7 +32,7 @@ El sistema cuenta con un mecanismo visual preventivo para informar a los usuario
 
 
 ## 4. Generacion y Descarga de Facturas en PDF
-Una vez que un usuario completa exitosamente un pedido, el sistema genera de forma dinamica una factura detallada en formato PDF. Esta factura contiene la informacion de los productos adquiridos, las cantidades, el precio total pagado y los datos del comprador. El usuario puede descargarla directamente desde el historial de pedidos, brindando una experiencia profesional y un comprobante valido de su compra.
+Una vez que un usuario completa exitosamente un pedido, el sistema genera de forma dinamica una factura detallada en formato PDF. Esta factura contiene la informacion de los productos adquiridos, las cantidades, el precio total pagado y los datos del comprador. El usuario puede descargarla directamente desde el proceso de pagos.
 
 **Implementacion:**  
 - **Archivo:** `app/Http/Controllers/OrderController.php`  

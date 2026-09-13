@@ -24,7 +24,7 @@ Este documento define las políticas técnicas y de estilo que el equipo debe se
   - No mezclar inglés y español en el modelo.
   - Importaciones sin usar el use arriba en el modelo están penalizadas.
 - **Listado de Atributos:** En el controlador se puede acceder a los atributos del modelo, pero en los modelos no se tienen que definir los atributos nativos de Laravel porque dinámicamente el controlador los trae de la DB. Sin embargo, **SIEMPRE** se debe poner el listado completo de atributos como un comentario (DocBlock) en la parte superior para "reconocerlos".
-- **Encapsulamiento y Acceso Único:** Penalización de -0.0 o -0.4 por no hacerlo. Colocar atributos privados (si aplica, aunque Laravel usa $this->attributes) y usar obligatoriamente getters y setters para el encapsulamiento (ej. $product->getName();). Esto garantiza un único punto de acceso desde el código donde se modifica y obtiene cada atributo.
+- **Encapsulamiento y Acceso Único:** Colocar atributos privados (si aplica, aunque Laravel usa $this->attributes) y usar obligatoriamente getters y setters para el encapsulamiento (ej. $product->getName();). Esto garantiza un único punto de acceso desde el código donde se modifica y obtiene cada atributo.
   - **Ordenamiento de Métodos:** Seguir estrictamente este orden:
     1. Getters y Setters de atributos primitivos de la base de datos (los que usan ->attributes).
     2. Getters y Setters de atributos primitivos adicionales.

@@ -38,7 +38,7 @@ Este documento define las políticas técnicas y de estilo que el equipo debe se
 - **Migraciones:** 
   - Siempre usar migraciones, tener un archivo por cada tabla.
   - Todo se debe poder reversar mediante los métodos up y down en cada tabla.
-  - **Timestamps:** Siempre poner los 	imestamps(). Dado que este método crea internamente created_at y updated_at, **no** se deben combinar creándolos de nuevo a mano, ya que es redundante.
+  - **Timestamps:** Siempre poner los timestamps(). Dado que este método crea internamente created_at y updated_at, **no** se deben combinar creándolos de nuevo a mano, ya que es redundante.
 - **Factories:** Define uno o más patrones para crear modelos ficticios. Si a un modelo se le define su propio factory, hay que incluir el trait HasFactory en la clase modelo verificando que sí tenga el archivo factory correspondiente en la carpeta. Si se incluye el trait HasFactory pero no se usa en el modelo o no existe el factory.
 - **Seeding:** Utilizar php artisan db:seed para llenar las tablas y probar la app usando datos ficticios obligatoriamente.
 

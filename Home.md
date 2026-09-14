@@ -12,3 +12,5 @@ A continuación, puedes consultar los lineamientos y documentos principales de n
 1. [Entregable 1](Entregable-1)
 2. [Guía de Estilo de Programación](Guia-de-estilo)
 3. [Reglas de Programación](Reglas-de-programacion)
+4. [Funcionalidades Interesantes](Funcionalidades-Interesantes)
+5. [Pantallazos](Pantallazos)

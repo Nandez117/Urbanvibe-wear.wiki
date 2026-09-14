@@ -59,4 +59,6 @@ Una vez que la reseña es enviada correctamente, el sistema muestra un mensaje d
 
 La funcionalidad permite validar que la calificacion se encuentre dentro del rango establecido de **1 a 5** y que el comentario cumpla con las condiciones requeridas antes de almacenar la informacion en la base de datos.
 
+<img width="1080" height="1185" alt="WhatsApp Image 2026-09-14 at 12 07 18 PM" src="https://github.com/user-attachments/assets/ffff35f3-a077-4e0c-accf-4359bf0e180e" />
+
 

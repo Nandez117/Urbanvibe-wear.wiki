@@ -1,6 +1,6 @@
 # Funcionalidades Principales de Urbanvibe-wear
 
-A continuacion se describen 4 funcionalidades destacadas e interesantes que han sido implementadas en el proyecto:
+A continuacion se describen 5 funcionalidades destacadas e interesantes que han sido implementadas en el proyecto:
 
 ## 1. Sistema de Lista de Deseos (Wishlist)
 Los usuarios registrados pueden interactuar con los productos de manera personalizada mediante la lista de deseos. Esta funcionalidad permite guardar productos que resultan de interes para una posible compra futura. El usuario puede visualizar su lista, revisar detalles de los productos guardados, eliminarlos si cambia de opinion, o trasladar todos los articulos directamente al proceso de compra (checkout) de forma rapida y sencilla con un solo clic.
@@ -39,3 +39,24 @@ Una vez que un usuario completa exitosamente un pedido, el sistema genera de for
 - **Linea exacta:** Arranca en la linea **85**, en el metodo `downloadInvoice(string $id)`, encargado de invocar la libreria `Barryvdh\DomPDF` para compilar y transmitir el archivo.
 
 <img width="632" height="564" alt="image" src="https://github.com/user-attachments/assets/faf02100-fbc4-4c2c-a9bb-4a97d6639f3f" />
+
+## 5. Sistema de Reseñas y Calificaciones de Productos
+
+El sistema incorpora una funcionalidad de **reseñas y calificaciones** que permite a los usuarios registrados compartir su experiencia con los productos disponibles en el catalogo. Los usuarios pueden asignar una puntuacion de **1 a 5 estrellas** y escribir un comentario relacionado con el producto.
+
+Las reseñas publicadas se muestran directamente en la pagina de detalle del producto, permitiendo que otros usuarios conozcan las experiencias y opiniones de compradores anteriores. Cada reseña presenta la calificacion otorgada mediante estrellas, el comentario realizado, el usuario que la publico y la fecha de registro.
+
+Ademas, la pagina cuenta con un formulario denominado **"Deja tu Reseña"**, mediante el cual el usuario puede seleccionar una calificacion entre 1 y 5 y escribir un comentario antes de publicarlo.
+
+Una vez que la reseña es enviada correctamente, el sistema muestra un mensaje de confirmacion indicando que la **reseña fue registrada correctamente**, proporcionando una respuesta visual al usuario sobre el resultado de la operacion.
+
+**Implementacion:**  
+- **Archivo:** `app/Http/Controllers/ReviewController.php`  
+- **Metodo principal:** `store()`, encargado de validar y registrar la reseña asociada al producto y al usuario autenticado.
+- **Vista:** `resources/views/product/show.blade.php`, donde se muestran las reseñas existentes y el formulario para agregar una nueva.
+- **Modelo:** `app/Models/Review.php`, encargado de representar y gestionar la informacion de cada reseña.
+- **Rutas:** `routes/web.php`, donde se define la ruta utilizada para almacenar las reseñas.
+
+La funcionalidad permite validar que la calificacion se encuentre dentro del rango establecido de **1 a 5** y que el comentario cumpla con las condiciones requeridas antes de almacenar la informacion en la base de datos.
+
+

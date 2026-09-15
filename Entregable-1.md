@@ -2,36 +2,27 @@
 
 <img width="750" height="790" alt="image" src="https://github.com/user-attachments/assets/a66d9393-d6de-4524-8082-f8e9c42f476f" />
 
-
 ## 2. **Modelo Verbal Definitivo** 
 
 ### Descripción del Proyecto 
 
-UrbanVibe Wear es una tienda virtual especializada en la venta de prendas de estilo urbano (t-shirts, hoodies, etc.), dirigida a un público general sin distinción de talla. La plataforma permitirá a los usuarios explorar un catálogo organizado por categorías, consultar las características de cada producto, como talla, color, material y disponibilidad, gestionar un carrito de compras, realizar pedidos y gestionar el proceso de pago.  
-
-Adicionalmente, los usuarios podrán compartir su experiencia mediante reseñas y valoraciones sobre los productos adquiridos. El sistema busca ofrecer una experiencia de compra intuitiva y accesible, facilitando la búsqueda, selección y adquisición de prendas de forma sencilla y organizada. 
+UrbanVibe Wear es una plataforma de comercio electronico especializada en la venta de prendas de estilo urbano, dirigida a un público general sin distinción de talla. La plataforma permitirá a los usuarios explorar un catálogo organizado por categorías, consultar las características de cada producto, como talla y disponibilidad, gestionar un carrito de compras, realizar pedidos y gestionar el proceso de pago.  Adicionalmente, los usuarios podrán compartir su experiencia mediante reseñas y valoraciones sobre los productos adquiridos. El sistema busca ofrecer una experiencia de compra intuitiva y accesible, facilitando la búsqueda, selección y adquisición de prendas de forma sencilla y organizada. 
 
 ### Alcance del proyecto 
 
-El proyecto cubrirá el flujo completo del negocio: desde el registro y autenticación de usuarios, pasando por la navegación y compra de productos, hasta la generación de la orden, el procesamiento del pago y la posibilidad de calificar los productos comprados. La aplicación contará con dos secciones diferenciadas: una para el usuario final (catálogo, compras, reseñas) y otra administrativa (CRUD de productos, categorías y gestión de pedidos). 
-
-Quedan fuera del alcance funcionalidades como pasarelas de pago reales, la gestión física de inventarios, logística de envíos o integración con proveedores externos, ya que el proyecto se enfoca en modelar el dominio de negocio y su arquitectura de software. La solución se desarrollará como aplicación web con Laravel 13 y base de datos MySQL. 
+El proyecto cubrirá el flujo completo del negocio: desde el registro y autenticación de usuarios, pasando por la navegación y compra de productos, hasta la generación de la orden, el procesamiento del pago y la posibilidad de calificar los productos comprados. La aplicación contará con dos secciones diferenciadas: una para el usuario final (catálogo, compras, reseñas) y otra administrativa (CRUD de productos, categorías y gestión de pedidos). Quedan fuera del alcance funcionalidades como pasarelas de pago reales, la gestión física de inventarios, logística de envíos o integración con proveedores externos, ya que el proyecto se enfoca en modelar el dominio de negocio y su arquitectura de software. La solución se desarrollará como aplicación web con Laravel 13 y base de datos MySQL. 
 
 ### Actores involucrados 
 
-* Usuario/Cliente: Persona que utiliza la plataforma para la consulta los productos, realiza pedidos, efectúa pagos y puede publicar reseñas y valoraciones sobre los productos. 
+* **Usuario/Cliente**: Persona que utiliza la plataforma para la consulta los productos, realiza pedidos, efectúa pagos y puede publicar reseñas y valoraciones sobre los productos. 
 
-* Administrador: Usuario encargado de gestionar la información de productos, categorías y pedidos dentro de la plataforma. 
+* **Administrador**: Usuario encargado de gestionar la información de productos, categorías y pedidos dentro de la plataforma. 
 
-* Sistema/Plataforma: Responsable de procesar las transacciones, calcular subtotales y totales, actualizar el stock disponible y generar las facturas correspondientes. 
+* **Sistema/Plataforma**: Responsable de procesar las transacciones, calcular subtotales y totales, actualizar el stock disponible y generar las facturas correspondientes. 
 
 ### Beneficios de la propuesta 
 
-UrbanVibe Wear permitirá centralizar el proceso de venta de camisetas y buzos en una plataforma web, facilitando a los clientes la búsqueda y selección de productos sin necesidad de desplazarse físicamente a una tienda.  
-
-Para el negocio, centraliza la gestión de inventario, ventas y retroalimentación de clientes en un solo sistema, permitiendo tomar decisiones informadas (por ejemplo, identificar los productos más vendidos o mejor calificados) y escalar la operación de forma ordenada gracias a una arquitectura MVC bien estructurada sobre Laravel. 
-
-Finalmente, la separación entre la sección de usuario y la sección administrativa permitirá mantener una gestión organizada de la tienda, facilitando al administrador el mantenimiento de la información del sistema y ofreciendo al cliente una interfaz enfocada en la consulta y compra de productos. 
+UrbanVibe Wear permitirá centralizar el proceso de venta de ropa de estilo urbano en una plataforma web, facilitando a los clientes la búsqueda y selección de productos sin necesidad de desplazarse físicamente a una tienda.  Para el negocio, se centraliza la gestión de inventario, ventas y retroalimentación de clientes en un solo sistema. Finalmente, la separación entre la sección de usuario y la sección administrativa permitirá mantener una gestión organizada de la tienda. 
 
 ## 3. **Diagrama de clases**
 

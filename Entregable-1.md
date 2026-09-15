@@ -98,7 +98,7 @@ Tiene una relación de 1 a muchos (0..) con Product. Una categoría puede tener 
 
 * **Método**: checkout() (para enviar los productos directamente a un pedido). 
 
-<img width="1700" height="2500" alt="image" src="https://github.com/user-attachments/assets/688f97a7-9270-4760-9680-e3381c4c3959" />
+<img width="598" height="1024" alt="diagrama de clases" src="https://github.com/user-attachments/assets/eee2a024-46e2-40fa-9786-e3b457d95948" />
 
 ## 4. **Diagrama de Arquitectura MVC** 
 Este diagrama desglosa el viaje completo de los datos desde que el usuario de UrbanVibe Wear hace un clic hasta que ve el resultado:

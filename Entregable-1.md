@@ -54,7 +54,7 @@ Explicación del Dominio de Negocio
 
 Tiene una relación de 1 a muchos (0..) con Product. Una categoría puede tener de cero a múltiples productos, representados en su atributo - products : List.  
 
-* **Product**: Representa la mercancía a vender (las camisas y buzos urbanos).  
+* **Product**: Representa la mercancía a vender.  
 
 * **Atributos clave**: Detalles como - size : string, - color : string, - stock : int, y su relación inversa - category : Category. También contiene colecciones para orderItems, reviews y wishlists.  
 

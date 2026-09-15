@@ -7,7 +7,7 @@
 
 ### Descripción del Proyecto 
 
-UrbanVibe Wear es una tienda virtual especializada en la venta de prendas de estilo urbano (t-shirts y hoodies), dirigida a un público general sin distinción de talla. La plataforma permitirá a los usuarios explorar un catálogo organizado por categorías, consultar las características de cada producto, como talla, color, material y disponibilidad, gestionar un carrito de compras, realizar pedidos y gestionar el proceso de pago.  
+UrbanVibe Wear es una tienda virtual especializada en la venta de prendas de estilo urbano (t-shirts, hoodies, etc.), dirigida a un público general sin distinción de talla. La plataforma permitirá a los usuarios explorar un catálogo organizado por categorías, consultar las características de cada producto, como talla, color, material y disponibilidad, gestionar un carrito de compras, realizar pedidos y gestionar el proceso de pago.  
 
 Adicionalmente, los usuarios podrán compartir su experiencia mediante reseñas y valoraciones sobre los productos adquiridos. El sistema busca ofrecer una experiencia de compra intuitiva y accesible, facilitando la búsqueda, selección y adquisición de prendas de forma sencilla y organizada. 
 

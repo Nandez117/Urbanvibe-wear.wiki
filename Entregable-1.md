@@ -122,5 +122,5 @@ Este diagrama desglosa el viaje completo de los datos desde que el usuario de Ur
 * **Renderizado**: Una vez que la Vista procesa el arreglo asociativo $viewData que le entregó el Controlador, el Servidor envía la Respuesta HTTP (con el HTML, CSS y JS compilado) de vuelta al Cliente, pasando a través del enrutador para que la página de UrbanVibe Wear se cargue en su pantalla.
 
 
-<img width="2940" height="950" alt="image" src="https://github.com/user-attachments/assets/6d85bf2a-e465-4abc-bfc7-bcb02cfa085f" />
+<img width="1600" height="1298" alt="image" src="https://github.com/user-attachments/assets/d1e0b4ce-ddfb-4823-b97d-393265fd9127" />
 

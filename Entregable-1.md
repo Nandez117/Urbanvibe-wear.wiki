@@ -121,5 +121,6 @@ Este diagrama desglosa el viaje completo de los datos desde que el usuario de Ur
 * **Principio DRY (Don't Repeat Yourself)**: Ninguna vista repite estructura HTML; todas centralizan su diseño extendiendo de un Layout maestro (layout.blade.php).
 * **Renderizado**: Una vez que la Vista procesa el arreglo asociativo $viewData que le entregó el Controlador, el Servidor envía la Respuesta HTTP (con el HTML, CSS y JS compilado) de vuelta al Cliente, pasando a través del enrutador para que la página de UrbanVibe Wear se cargue en su pantalla.
 
+<img width="2000" height="600" alt="image" src="https://github.com/user-attachments/assets/7463f5ba-0d34-4989-b742-5feb2a96a241" />
 
 

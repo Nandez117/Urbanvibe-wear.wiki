@@ -32,7 +32,7 @@ Explicación del Dominio de Negocio
 
 Tiene una relación de 1 a muchos (0..*) con Product. Una categoría puede tener de cero a múltiples productos, representados en su atributo - products : List<Product>.
 
-* **Product**: Representa la mercancía a vender. Es, además, la entidad que se expone a través del servicio web JSON para los equipos externos.
+* **Product**: Representa la mercancía a vender.
 
 * **Atributos clave**: Detalles como - price : float, - color : string, - material : string, - stock : int, - image : string, y su relación inversa - category : Category. También contiene colecciones para orderItems y reviews.
 
@@ -68,7 +68,7 @@ Tiene una relación de 1 a muchos (0..*) con Product. Una categoría puede tener
 
 * **Relaciones**: Un User y un Product pueden tener de 0 a muchas (0..*) reseñas.
 
-* **Atributos**: - rating : int (la calificación) y - comment : string.
+* **Atributos**: - rating : string (la calificación) y - comment : string.
 
 * **Método**: addReview().
 
@@ -87,6 +87,7 @@ Para cumplir el principio de inversión de dependencias (DIP), el dominio no dep
 * **InvoiceExporterInterface**: abstracción para exportar la factura de un pedido. Expone + export(order) : Response y + getFormat() : string. La implementan dos clases concretas: **PdfInvoiceExporter** (factura en PDF) y **CsvInvoiceExporter** (factura en CSV). El método generateInvoice() de Order depende de esta interfaz, no de una clase concreta.
 
 * **PaymentGatewayInterface**: abstracción para procesar el cobro de un pedido. Expone + process(order, paymentData) : Payment y + getGatewayName() : string. La implementan dos clases concretas: **CreditCardPaymentGateway** (pago con tarjeta) y **PaypalPaymentGateway** (pago con PayPal). La clase Payment "uses (DIP)" esta interfaz, de modo que se puede añadir una nueva pasarela sin modificar el dominio.
+
 
 <img width="598" height="1024" alt="image" src="https://github.com/user-attachments/assets/2b0d8d90-68d9-4111-a0a9-4ca27e184aa4" />
 

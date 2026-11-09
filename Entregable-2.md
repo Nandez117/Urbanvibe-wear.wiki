@@ -1,5 +1,3 @@
-# FFF
-
 ##   **Diagrama de Arquitectura MVC**
 
 Este diagrama desglosa el viaje completo de los datos desde que el usuario de UrbanVibe Wear hace un clic hasta que ve el resultado, e incluye explícitamente la comunicación con **aplicaciones externas** y con **servicios de terceros**, tal como exige la segunda entrega. Todo el sistema se despliega dentro de un **servidor en GCP** mediante **Docker**, y los textos visibles se resuelven siempre con **LANG** (archivos de idioma), sin cadenas "quemadas" en controladores ni vistas.

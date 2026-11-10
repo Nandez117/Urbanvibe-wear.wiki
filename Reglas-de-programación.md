@@ -56,5 +56,5 @@ Este documento define las políticas técnicas y de estilo que el equipo debe se
 ## 7. Estandarización Automática (Laravel Pint)
 - Tener un autocorrector de estilos (como Laravel Pint o Flake8).
 - **Ubicación de Ejecución:** El comando formateador **siempre se debe ejecutar desde la raíz del proyecto**.
-- **Flujo Obligatorio:** Antes de confirmar cambios (git commit), ejecutar en la terminal ./vendor/bin/pint (o php artisan pint).
+- **Flujo Obligatorio:** Antes de confirmar cambios (git commit), ejecutar en la terminal del proyecto el siguiente comando: ./vendor/bin/pint (o php artisan pint).
 - **Revisión en Pull Requests:** Si un PR contiene problemas de formato que Pint podría haber corregido, será rechazado.
